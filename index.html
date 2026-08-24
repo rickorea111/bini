@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeuSiteWeb3 — Site profissional pra sua clínica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blueprint:#0E2A45;
+    --blueprint-deep:#091B2E;
+    --card:#123353;
+    --line:#5FA3CE;
+    --line-faint:rgba(95,163,206,0.22);
+    --paper:#EAF2F8;
+    --stamp:#F2A93B;
+    --stamp-deep:#D68A1E;
+    --ok:#4FCB8C;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--blueprint);
+    background-image:
+      linear-gradient(var(--line-faint) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-faint) 1px, transparent 1px);
+    background-size: 28px 28px;
+    font-family:'Inter',sans-serif;
+    color:var(--paper);
+    display:flex;
+    justify-content:center;
+    padding:0;
+  }
+  .frame{
+    width:100%;
+    max-width:430px;
+    min-height:100vh;
+    background:linear-gradient(180deg, var(--blueprint-deep) 0%, var(--blueprint) 14%, var(--blueprint) 100%);
+    position:relative;
+    overflow:hidden;
+    padding:0 0 40px 0;
+  }
+  .corner-tag{
+    position:absolute; top:16px; left:16px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px; letter-spacing:1px;
+    color:var(--line); opacity:.7;
+    border:1px solid var(--line-faint);
+    padding:3px 8px; border-radius:2px;
+  }
+  .corner-tag.right{ left:auto; right:16px; }
+
+  header{
+    padding:64px 26px 18px 26px;
+    text-align:left;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:2.5px;
+    color:var(--line);
+    text-transform:uppercase;
+    margin:0 0 14px 0;
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:34px;
+    line-height:1.12;
+    margin:0 0 14px 0;
+    color:#fff;
+  }
+  h1 span{ color:var(--stamp); }
+  .sub{
+    font-size:15px;
+    line-height:1.55;
+    color:#C7DCEC;
+    margin:0;
+    max-width:34ch;
+  }
+
+  /* Blueprint diagram: antes / depois */
+  .diagram{
+    margin:30px 20px 8px 20px;
+    border:1px solid var(--line-faint);
+    border-radius:4px;
+    padding:20px 18px 24px 18px;
+    position:relative;
+    background:rgba(18,51,83,0.4);
+  }
+  .diagram-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:1.5px;
+    color:var(--line);
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .compare{ display:flex; gap:14px; }
+  .panel{ flex:1; text-align:center; }
+  .panel .box{
+    border:1.5px dashed var(--line-faint);
+    border-radius:3px;
+    height:92px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:8px;
+    position:relative;
+  }
+  .panel.before .box{ opacity:.55; }
+  .panel.after .box{ border-style:solid; border-color:var(--ok); background:rgba(79,203,140,0.08); }
+  .panel svg{ width:34px; height:34px; }
+  .panel .cap{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:#9FBBD1;
+  }
+  .panel.after .cap{ color:var(--ok); }
+  .dim-line{
+    text-align:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:var(--line);
+    margin-top:14px;
+    letter-spacing:.5px;
+  }
+
+  /* Stamp de preço */
+  .stamp-wrap{
+    display:flex; justify-content:center;
+    margin:30px 0 8px 0;
+  }
+  .stamp{
+    border:2px solid var(--stamp);
+    border-radius:6px;
+    transform:rotate(-3deg);
+    padding:14px 26px;
+    text-align:center;
+    position:relative;
+  }
+  .stamp::before{
+    content:"REV. PROMOCIONAL";
+    position:absolute;
+    top:-9px; left:50%; transform:translateX(-50%);
+    background:var(--blueprint);
+    padding:0 8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:8.5px;
+    letter-spacing:1.5px;
+    color:var(--stamp);
+  }
+  .stamp .price{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:30px;
+    color:var(--stamp);
+    line-height:1;
+  }
+  .stamp .price small{ font-size:14px; font-weight:500; }
+  .stamp .terms{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:#E9C486;
+    margin-top:4px;
+  }
+
+  /* Specs / o que inclui */
+  .specs{ margin:30px 24px 0 24px; }
+  .specs-title{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:1.5px;
+    color:var(--line);
+    text-transform:uppercase;
+    margin-bottom:12px;
+    border-bottom:1px solid var(--line-faint);
+    padding-bottom:8px;
+  }
+  .spec-row{
+    display:flex;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px dashed var(--line-faint);
+    font-size:13.5px;
+    color:#DCEAF4;
+  }
+  .spec-row:last-child{ border-bottom:none; }
+  .spec-num{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--stamp);
+    font-size:12px;
+    min-width:20px;
+  }
+
+  /* CTA */
+  .cta-block{
+    margin:34px 24px 0 24px;
+  }
+  .btn-primary{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    background:var(--ok);
+    color:#08301E;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:16px;
+    text-decoration:none;
+    padding:16px 18px;
+    border-radius:6px;
+    border:none;
+  }
+  .btn-primary svg{ width:20px; height:20px; }
+  .pix-note{
+    text-align:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:#9FBBD1;
+    margin-top:12px;
+    letter-spacing:.3px;
+  }
+  .pix-note b{ color:var(--stamp); }
+
+  .edit-flag{
+    margin:16px 24px 0 24px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:#F2A93B;
+    background:rgba(242,169,59,0.08);
+    border:1px dashed var(--stamp-deep);
+    padding:10px 12px;
+    border-radius:4px;
+    line-height:1.5;
+  }
+
+  footer{
+    margin-top:36px;
+    padding:18px 24px 0 24px;
+    text-align:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:#5C7A93;
+    letter-spacing:1px;
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="corner-tag">PROJ. WEB-03</div>
+  <div class="corner-tag right">FL. 01/01</div>
+
+  <header>
+    <p class="eyebrow">Planta de construção · site profissional</p>
+    <h1>Sua clínica sem site<br>tá perdendo <span>paciente</span> todo dia.</h1>
+    <p class="sub">Quem procura dentista no Google e não te acha, agenda com o concorrente. Resolvo isso com um site simples, rápido e no ar em poucos dias.</p>
+  </header>
+
+  <div class="diagram">
+    <div class="diagram-label">Comparativo — antes / depois</div>
+    <div class="compare">
+      <div class="panel before">
+        <div class="box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9FBBD1" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div class="cap">SEM SITE</div>
+      </div>
+      <div class="panel after">
+        <div class="box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4FCB8C" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><circle cx="7" cy="6.5" r=".6" fill="#4FCB8C"/></svg>
+        </div>
+        <div class="cap">COM SITE ✓</div>
+      </div>
+    </div>
+    <div class="dim-line">◄──────── entrega em até 5 dias úteis ────────►</div>
+  </div>
+
+  <div class="stamp-wrap">
+    <div class="stamp">
+      <div class="price"><small>R$</small>499<small>,00</small></div>
+      <div class="terms">pagamento via Pix</div>
+    </div>
+  </div>
+
+  <div class="specs">
+    <div class="specs-title">O que está incluso</div>
+    <div class="spec-row"><span class="spec-num">01</span><span>Site profissional responsivo (funciona bem no celular)</span></div>
+    <div class="spec-row"><span class="spec-num">02</span><span>Botão de WhatsApp direto na página pra agendar consulta</span></div>
+    <div class="spec-row"><span class="spec-num">03</span><span>Endereço, horários e mapa da clínica em destaque</span></div>
+    <div class="spec-row"><span class="spec-num">04</span><span>Hospedagem e domínio configurados no primeiro ano</span></div>
+  </div>
+
+  <div class="cta-block">
+    <a class="btn-primary" href="https://wa.me/5500000000000?text=Quero%20meu%20site%20por%20R%24499" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.11-1.34A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.45.06-.98.08-1.58-.1-.36-.11-.83-.27-1.43-.53-2.52-1.09-4.16-3.66-4.29-3.83-.13-.17-1.03-1.37-1.03-2.62 0-1.24.65-1.85.88-2.1.22-.25.5-.31.66-.31.16 0 .33 0 .47.01.15.01.35-.06.55.42.22.53.73 1.83.8 1.96.06.13.1.29.02.46-.08.17-.13.28-.25.43-.13.15-.27.34-.38.46-.13.13-.27.28-.11.55.15.27.68 1.11 1.46 1.8 1 .89 1.85 1.16 2.11 1.29.27.13.42.11.58-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.58.75 1.85.88.27.13.45.2.51.31.07.11.07.65-.15 1.27z"/></svg>
+      Falar no WhatsApp agora
+    </a>
+    <div class="pix-note">Vagas limitadas nesse valor — <b>promoção por tempo curto</b></div>
+  </div>
+
+  <div class="edit-flag">
+    ⚠ EDITAR ANTES DE USAR: troque o número no link do WhatsApp (wa.me/5500000000000) pelo seu número real, e confirme se "seusiteweb3.com.br" é o domínio/nome que você quer usar de fato.
+  </div>
+
+  <footer>SEUSITEWEB3.COM.BR — PLANTA 01</footer>
+</div>
+</body>
+</html>
