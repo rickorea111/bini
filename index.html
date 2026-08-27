@@ -225,6 +225,85 @@
   }
   .pix-note b{ color:var(--stamp); }
 
+  /* Plano de monetização — 20 pontos em 2 subseções */
+  .moneyplan{ margin:34px 24px 0 24px; }
+  .moneyplan-title{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:1.5px;
+    color:var(--line);
+    text-transform:uppercase;
+    margin-bottom:4px;
+    border-bottom:1px solid var(--line-faint);
+    padding-bottom:8px;
+  }
+  .moneyplan-sub{
+    font-size:12.5px;
+    color:#9FBBD1;
+    margin:10px 0 22px 0;
+    line-height:1.55;
+  }
+  .subsection{ margin-bottom:26px; }
+  .subsection-head{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .subsection-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9.5px;
+    letter-spacing:1px;
+    color:var(--blueprint-deep);
+    background:var(--stamp);
+    padding:2px 7px;
+    border-radius:3px;
+    font-weight:600;
+  }
+  .subsection-name{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    color:#fff;
+  }
+  .subsection-desc{
+    font-size:12px;
+    color:#9FBBD1;
+    margin:0 0 12px 0;
+    line-height:1.5;
+  }
+  .money-card{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    background:rgba(18,51,83,0.4);
+    border:1px solid var(--line-faint);
+    border-left:2px solid var(--ok);
+    border-radius:4px;
+    padding:11px 13px;
+    margin-bottom:8px;
+  }
+  .money-num{
+    flex:0 0 auto;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--ok);
+    min-width:20px;
+    padding-top:1px;
+  }
+  .money-text b{
+    display:block;
+    font-size:12.5px;
+    color:#fff;
+    font-family:'Space Grotesk',sans-serif;
+    margin-bottom:2px;
+  }
+  .money-text span{
+    font-size:11.5px;
+    color:#C7DCEC;
+    line-height:1.45;
+  }
+
   .edit-flag{
     margin:16px 24px 0 24px;
     font-family:'IBM Plex Mono',monospace;
@@ -293,16 +372,49 @@
     <div class="spec-row"><span class="spec-num">04</span><span>Hospedagem e domínio configurados no primeiro ano</span></div>
   </div>
 
+  <div class="moneyplan">
+    <div class="moneyplan-title">Plano de monetização — 20 pontos</div>
+    <p class="moneyplan-sub">Como a clínica usa o site pra transformar visita em agendamento e agendamento em faturamento recorrente — dividido em 10 serviços pra destacar e 10 estratégias do próprio site.</p>
+
+    <div class="subsection">
+      <div class="subsection-head"><span class="subsection-tag">PARTE 1</span><span class="subsection-name">10 serviços mais procurados pra destacar no site</span></div>
+      <p class="subsection-desc">Cada serviço vira uma seção/página curta no site, com foto, descrição simples e botão de WhatsApp — é o que mais gera busca e conversão.</p>
+
+      <div class="money-card"><span class="money-num">01</span><div class="money-text"><b>Clareamento dental</b><span>Procedimento estético mais buscado no Google — ótima porta de entrada de novos pacientes.</span></div></div>
+      <div class="money-card"><span class="money-num">02</span><div class="money-text"><b>Ortodontia / aparelho</b><span>Público recorrente (meses de tratamento) — bom pra gerar receita previsível.</span></div></div>
+      <div class="money-card"><span class="money-num">03</span><div class="money-text"><b>Invisalign / alinhador estético</b><span>Ticket mais alto, atrai paciente adulto que já pesquisa preço antes de decidir.</span></div></div>
+      <div class="money-card"><span class="money-num">04</span><div class="money-text"><b>Implante dentário</b><span>Serviço de maior valor agregado — vale destaque próprio com antes/depois.</span></div></div>
+      <div class="money-card"><span class="money-num">05</span><div class="money-text"><b>Prótese / dentadura</b><span>Público mais velho, geralmente pesquisa direto no celular e liga ou chama no WhatsApp.</span></div></div>
+      <div class="money-card"><span class="money-num">06</span><div class="money-text"><b>Odontopediatria</b><span>Pais pesquisam "dentista infantil perto de mim" — página própria ajuda a aparecer nessa busca.</span></div></div>
+      <div class="money-card"><span class="money-num">07</span><div class="money-text"><b>Canal (endodontia)</b><span>Busca com urgência alta — quem procura isso costuma fechar rápido.</span></div></div>
+      <div class="money-card"><span class="money-num">08</span><div class="money-text"><b>Extração de siso</b><span>Outro procedimento de urgência/pesquisa direta, ótimo pra SEO local.</span></div></div>
+      <div class="money-card"><span class="money-num">09</span><div class="money-text"><b>Harmonização facial (se oferecer)</b><span>Público que já é mais digital — decide bastante pelo Instagram/site.</span></div></div>
+      <div class="money-card"><span class="money-num">10</span><div class="money-text"><b>Check-up / limpeza preventiva</b><span>Serviço de entrada mais barato, bom pra converter visitante em paciente recorrente.</span></div></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-head"><span class="subsection-tag">PARTE 2</span><span class="subsection-name">10 formas do site em si maximizar o retorno</span></div>
+      <p class="subsection-desc">Não é só listar serviço — é o site funcionando como vendedor 24h pra clínica.</p>
+
+      <div class="money-card"><span class="money-num">11</span><div class="money-text"><b>Aparece no Google</b><span>Quem busca "dentista perto de mim" encontra a clínica em vez do concorrente.</span></div></div>
+      <div class="money-card"><span class="money-num">12</span><div class="money-text"><b>Botão de WhatsApp em toda página</b><span>Reduz a fricção entre "vi o site" e "marquei consulta".</span></div></div>
+      <div class="money-card"><span class="money-num">13</span><div class="money-text"><b>Antes/depois dos serviços</b><span>Prova visual que aumenta a confiança antes mesmo do primeiro contato.</span></div></div>
+      <div class="money-card"><span class="money-num">14</span><div class="money-text"><b>Mapa e endereço em destaque</b><span>Facilita quem quer ir presencialmente sem precisar perguntar por mensagem.</span></div></div>
+      <div class="money-card"><span class="money-num">15</span><div class="money-text"><b>Funciona fora do horário comercial</b><span>Paciente pesquisando de noite já vê tudo e chama assim que abrir.</span></div></div>
+      <div class="money-card"><span class="money-num">16</span><div class="money-text"><b>Depoimentos de pacientes</b><span>Reforça credibilidade sem precisar de indicação boca a boca.</span></div></div>
+      <div class="money-card"><span class="money-num">17</span><div class="money-text"><b>Convênios e formas de pagamento visíveis</b><span>Evita perder paciente que só quer confirmar isso antes de ligar.</span></div></div>
+      <div class="money-card"><span class="money-num">18</span><div class="money-text"><b>Página própria por serviço</b><span>Ajuda o site a aparecer em mais buscas diferentes no Google.</span></div></div>
+      <div class="money-card"><span class="money-num">19</span><div class="money-text"><b>Link do Instagram integrado</b><span>Quem já segue a clínica nas redes chega no site pra fechar o agendamento.</span></div></div>
+      <div class="money-card"><span class="money-num">20</span><div class="money-text"><b>Custo fixo, retorno contínuo</b><span>Diferente de anúncio pago, o site continua gerando contato sem custo por lead.</span></div></div>
+    </div>
+  </div>
+
   <div class="cta-block">
-    <a class="btn-primary" href="https://wa.me/5500000000000?text=Quero%20meu%20site%20por%20R%24499" target="_blank" rel="noopener">
+    <a class="btn-primary" href="https://wa.me/5537991589015?text=Quero%20meu%20site%20por%20R%24499" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.11-1.34A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.45.06-.98.08-1.58-.1-.36-.11-.83-.27-1.43-.53-2.52-1.09-4.16-3.66-4.29-3.83-.13-.17-1.03-1.37-1.03-2.62 0-1.24.65-1.85.88-2.1.22-.25.5-.31.66-.31.16 0 .33 0 .47.01.15.01.35-.06.55.42.22.53.73 1.83.8 1.96.06.13.1.29.02.46-.08.17-.13.28-.25.43-.13.15-.27.34-.38.46-.13.13-.27.28-.11.55.15.27.68 1.11 1.46 1.8 1 .89 1.85 1.16 2.11 1.29.27.13.42.11.58-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.58.75 1.85.88.27.13.45.2.51.31.07.11.07.65-.15 1.27z"/></svg>
       Falar no WhatsApp agora
     </a>
     <div class="pix-note">Vagas limitadas nesse valor — <b>promoção por tempo curto</b></div>
-  </div>
-
-  <div class="edit-flag">
-    ⚠ EDITAR ANTES DE USAR: troque o número no link do WhatsApp (wa.me/5500000000000) pelo seu número real, e confirme se "seusiteweb3.com.br" é o domínio/nome que você quer usar de fato.
   </div>
 
   <footer>SEUSITEWEB3.COM.BR — PLANTA 01</footer>
